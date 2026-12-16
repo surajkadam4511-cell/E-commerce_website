@@ -1,25 +1,29 @@
-package com.Ecommerce;
+
+package com.ecommerce;
 
 import java.util.ArrayList;
 
-public class EcommerceApp {
+public class EcommerceApp implements Authentication {
 
-    String registeredEmail = "admin@gmail.com";
-    String registeredPassword = "12345";
+    // Encapsulation: Private data members
+    private String registeredEmail = "admin@gmail.com";
+    private String registeredPassword = "12345";
 
-    boolean loggedIn = false;
-    boolean productSelected = false;
+    private boolean loggedIn = false;
+    private boolean productSelected = false;
 
-    ArrayList<String> products = new ArrayList<>();
+    private ArrayList<String> products = new ArrayList<>();
 
     public EcommerceApp() {
+
         products.add("Laptop");
         products.add("Mobile");
         products.add("Headphones");
         products.add("Keyboard");
     }
 
-    // Login method
+    // Abstraction: Implementation of login method
+    @Override
     public boolean login(String email, String password) {
 
         if (email.equals(registeredEmail) &&
@@ -35,15 +39,13 @@ public class EcommerceApp {
     // Registration method
     public boolean register(String email, String password) {
 
-        if (email == null || password == null) {
+        if (email == null || password == null ||
+            email.isEmpty() || password.isEmpty()) {
             return false;
         }
 
-        if (email.isEmpty() || password.isEmpty()) {
-            return false;
-        }
-
-        if (!email.contains("@") || registeredEmail.equals(email)) {
+        if (!email.contains("@") ||
+            registeredEmail.equals(email)) {
             return false;
         }
 
@@ -84,7 +86,8 @@ public class EcommerceApp {
         return false;
     }
 
-    // Logout method
+    // Abstraction: Implementation of logout method
+    @Override
     public boolean logout() {
 
         if (loggedIn) {
